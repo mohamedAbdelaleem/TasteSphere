@@ -4,7 +4,24 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-django = "*"
+asgiref = "==3.9.1"
+boto3 = "==1.39.16"
+botocore = "==1.39.16"
+certifi = "==2025.7.14"
+charset-normalizer = "==3.4.2"
+django = "==5.2.4"
+django-cors-headers = "==4.7.0"
+djangorestframework = "==3.16.0"
+idna = "==3.10"
+jmespath = "==1.0.1"
+python-dateutil = "==2.9.0.post0"
+requests = "==2.32.4"
+s3transfer = "==0.13.1"
+six = "==1.17.0"
+sqlparse = "==0.5.3"
+typing-extensions = "==4.14.1"
+tzdata = "==2025.2"
+urllib3 = "==2.5.0"
 
 [dev-packages]
 
