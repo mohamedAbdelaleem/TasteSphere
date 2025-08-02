@@ -1,7 +1,7 @@
 import os
 from typing import List
 import boto3
-import botocore
+import time
 import json
 import requests
 from taste_engine import types_parameters
@@ -31,7 +31,7 @@ class RecommendationService:
             "temperature": 0.5
         }
         model_id = "arn:aws:bedrock:eu-central-1:026090555316:inference-profile/eu.anthropic.claude-sonnet-4-20250514-v1:0"
-        model_id2 = "anthropic.claude-3-haiku-20240307-v1:0"
+        model_id2 = "arn:aws:bedrock:eu-central-1:026090555316:inference-profile/eu.anthropic.claude-3-7-sonnet-20250219-v1:0"
         if model_version == 3:
             model_id = model_id2
 
@@ -170,6 +170,7 @@ class RecommendationService:
     def recommend(self, prompt: str, interest_type: str):
 
         try:
+            start_time = time.perf_counter()
             print("Extracting Params")
             params = self.extract_parameters_from_prompt(prompt, types_parameters.PARAMETERS)
             
@@ -186,14 +187,13 @@ class RecommendationService:
 
             print("Calling Qloo API ...")
             qloo_result = self.mock_qloo_api_call(params, interest_type)
-            with open('data.json', 'w', encoding='utf-8') as f:
-                json.dump(qloo_result, f, indent=4)
             
             serialized_results = self.serialize_qloo_response(qloo_result)
 
             print("\nGenerating final response...")
             final_response = self.generate_final_response(prompt, serialized_results)
-
+            end_time = time.perf_counter()
+            print(f"Execution Time: {end_time - start_time} seconds")
             return final_response
         except Exception as e:
             print(e)
