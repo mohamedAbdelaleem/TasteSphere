@@ -110,10 +110,9 @@ class RecommendationService:
         print(response)
         return json.loads(response)
     
-    def mock_qloo_api_call(self, params: dict, interest_type: str) -> dict:
+    def get_qloo_results(self, params: dict, interest_type: str) -> dict:
         """
-        Placeholder for Qloo API integration. Takes interests and returns a mock result.
-        Replace this with your actual Qloo API call using requests or httpx.
+        Takes interests and returns insights result from Qloo.
         """
         i_url = f"{self.qloo_url}v2/insights/?filter.type=urn:entity:{interest_type.lower()}"
         for param, val in params.items():
@@ -124,7 +123,7 @@ class RecommendationService:
             else:
                 i_url = f"{i_url}&{param}={quote(item)}"
 
-        
+        i_url = f"{i_url}&take=10"
         print(i_url)
         response = requests.get(i_url, headers=self.qloo_headers)
         print(len(response.text))
@@ -186,7 +185,7 @@ class RecommendationService:
 
 
             print("Calling Qloo API ...")
-            qloo_result = self.mock_qloo_api_call(params, interest_type)
+            qloo_result = self.get_qloo_results(params, interest_type)
             
             serialized_results = self.serialize_qloo_response(qloo_result)
 
