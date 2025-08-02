@@ -12,7 +12,7 @@ from urllib.parse import quote
 class RecommendationService:
 
     def __init__(self):
-        self.bedrock = boto3.client("bedrock-runtime")
+        self.bedrock = boto3.client("bedrock-runtime", "us-east-2")
         self.qloo_url = os.environ.get("QLOO_URL")
         self.qloo_headers = {"accept": "application/json", "X-Api-Key": os.environ.get("QLOO_API_KEY")}
 
@@ -30,8 +30,8 @@ class RecommendationService:
             "max_tokens": 2000,
             "temperature": 0.5
         }
-        model_id = "arn:aws:bedrock:eu-central-1:026090555316:inference-profile/eu.anthropic.claude-sonnet-4-20250514-v1:0"
-        model_id2 = "arn:aws:bedrock:eu-central-1:026090555316:inference-profile/eu.anthropic.claude-3-7-sonnet-20250219-v1:0"
+        model_id = "arn:aws:bedrock:us-east-2:026090555316:inference-profile/us.anthropic.claude-sonnet-4-20250514-v1:0"
+        model_id2 = "us.anthropic.claude-3-5-haiku-20241022-v1:0"
         if model_version == 3:
             model_id = model_id2
 
@@ -165,7 +165,7 @@ class RecommendationService:
 
 
 
-        return self.call_claude(final_prompt)
+        return self.call_claude(final_prompt, model_version=3)
     
     def recommend(self, prompt: str, interest_type: str):
 
