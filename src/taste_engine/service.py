@@ -81,7 +81,7 @@ class RecommendationService:
 
             Here are the valid parameters:
 
-            {json.dumps(list(param_schema.keys()), indent=2)}
+            {json.dumps(param_schema, indent=2)}
 
             Example:
             If the user says:
@@ -171,6 +171,7 @@ class RecommendationService:
         try:
             start_time = time.perf_counter()
             print("Extracting Params")
+            print(types_parameters.PARAMETERS)
             params = self.extract_parameters_from_prompt(prompt, types_parameters.PARAMETERS)
             
             if "signal.interests.entities" in params:
